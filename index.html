@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>GuelTrash | Músico Geek</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --preto: #000000;
+            --preto-claro: #111111;
+            --prata: #e6e6e6;
+            --prata-claro: #ffffff;
+            --cinza: #a7a7a7;
+            --borda: rgba(255, 255, 255, 0.55);
+            --fundo-card: rgba(255, 255, 255, 0.045);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--prata);
+            font-family: "Poppins", sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(255, 255, 255, 0.07),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 80% 45%,
+                    rgba(255, 255, 255, 0.05),
+                    transparent 26%
+                ),
+                linear-gradient(
+                    180deg,
+                    #000000,
+                    #111111,
+                    #000000
+                );
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+
+            background-image:
+                linear-gradient(
+                    rgba(255, 255, 255, 0.018) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.018) 1px,
+                    transparent 1px
+                );
+
+            background-size: 55px 55px;
+            mask-image: linear-gradient(
+                to bottom,
+                black,
+                transparent 90%
+            );
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: -180px;
+            left: 50%;
+            width: 700px;
+            height: 500px;
+            z-index: -3;
+            pointer-events: none;
+            transform: translateX(-50%);
+
+            background: radial-gradient(
+                ellipse,
+                rgba(255, 255, 255, 0.11),
+                transparent 65%
+            );
+
+            filter: blur(35px);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img,
+        svg {
+            display: block;
+        }
+
+        /* NAVBAR */
+
+        .cabecalho {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 17px 7%;
+
+            background: rgba(0, 0, 0, 0.72);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            box-shadow:
+                0 0 22px rgba(255, 255, 255, 0.08),
+                0 10px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            color: white;
+
+            text-shadow:
+                0 0 8px rgba(255, 255, 255, 0.65),
+                0 0 18px rgba(255, 255, 255, 0.25);
+        }
+
+        .estrela {
+            display: inline-block;
+            color: white;
+            font-size: 1.2rem;
+            animation: girar 5s linear infinite;
+
+            text-shadow:
+                0 0 8px white,
+                0 0 18px rgba(255, 255, 255, 0.8);
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .menu a {
+            display: block;
+            padding: 9px 17px;
+
+            border: 1px solid transparent;
+            border-radius: 999px;
+
+            font-size: 0.9rem;
+            transition: 0.3s ease;
+        }
+
+        .menu a:hover {
+            color: white;
+            border-color: rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.06);
+
+            box-shadow:
+                0 0 10px rgba(255, 255, 255, 0.18),
+                inset 0 0 10px rgba(255, 255, 255, 0.06);
+        }
+
+        .botao-menu {
+            display: none;
+            width: 42px;
+            height: 42px;
+
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* SEÇÕES */
+
+        section {
+            min-height: 100vh;
+            padding: 120px 7% 80px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+        }
+
+        .titulo-secao {
+            margin-bottom: 14px;
+
+            font-family: "Bebas Neue", sans-serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            letter-spacing: 4px;
+            text-align: center;
+
+            background: linear-gradient(
+                90deg,
+                #ffffff,
+                #8b8b8b,
+                #ffffff
+            );
+
+            background-size: 200%;
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            color: transparent;
+            animation: brilhoTexto 5s linear infinite;
+        }
+
+        .subtitulo {
+            max-width: 750px;
+            margin-bottom: 45px;
+
+            color: var(--cinza);
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* INÍCIO */
+
+        .inicio {
+            padding-top: 150px;
+            text-align: center;
+        }
+
+        .foto-container {
+            position: relative;
+
+            width: min(330px, 80vw);
+            aspect-ratio: 1 / 1;
+
+            margin-bottom: 35px;
+            padding: 8px;
+
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.16),
+                rgba(255, 255, 255, 0.02)
+            );
+
+            box-shadow:
+                0 0 15px rgba(255, 255, 255, 0.25),
+                0 0 45px rgba(255, 255, 255, 0.1),
+                inset 0 0 20px rgba(255, 255, 255, 0.06);
+
+            animation: flutuar 4s ease-in-out infinite;
+        }
+
+        .foto-container::before,
+        .foto-container::after {
+            content: "";
+            position: absolute;
+            inset: -18px;
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+
+            animation: pulsar 3s ease-in-out infinite;
+        }
+
+        .foto-container::after {
+            inset: -34px;
+            animation-delay: 1s;
+        }
+
+        .foto-artista {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            border-radius: 50%;
+            filter: grayscale(15%) contrast(1.06);
+        }
+
+        .apresentacao {
+            max-width: 850px;
+            padding: 28px 32px;
+
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.075),
+                    rgba(255, 255, 255, 0.018)
+                );
+
+            box-shadow:
+                0 0 16px rgba(255, 255, 255, 0.1),
+                inset 0 0 18px rgba(255, 255, 255, 0.025);
+
+            backdrop-filter: blur(9px);
+        }
+
+        .apresentacao h1 {
+            margin-bottom: 12px;
+
+            font-family: "Bebas Neue", sans-serif;
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            letter-spacing: 3px;
+
+            background: linear-gradient(
+                90deg,
+                white,
+                #9b9b9b,
+                white
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .apresentacao p {
+            color: #c8c8c8;
+            line-height: 1.9;
+        }
+
+        /* REDES SOCIAIS */
+
+        .redes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+
+            margin-bottom: 60px;
+        }
+
+        .rede-card {
+            width: 210px;
+            min-height: 205px;
+            padding: 25px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 17px;
+
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.08),
+                    rgba(255, 255, 255, 0.015)
+                );
+
+            box-shadow:
+                0 0 14px rgba(255, 255, 255, 0.11),
+                inset 0 0 15px rgba(255, 255, 255, 0.025);
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease,
+                background 0.35s ease;
+        }
+
+        .rede-card:hover {
+            transform: translateY(-10px) scale(1.03);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.13),
+                    rgba(255, 255, 255, 0.025)
+                );
+
+            box-shadow:
+                0 0 18px rgba(255, 255, 255, 0.25),
+                0 0 45px rgba(255, 255, 255, 0.08);
+        }
+
+        .icone-giratorio {
+            width: 78px;
+            height: 78px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+            animation: girar 7s linear infinite;
+
+            filter:
+                drop-shadow(0 0 6px rgba(255, 255, 255, 0.8))
+                drop-shadow(0 0 14px rgba(255, 255, 255, 0.25));
+        }
+
+        .icone-giratorio svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        .rede-card h3 {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+
+        .rede-card span {
+            color: #a9a9a9;
+            font-size: 0.85rem;
+        }
+
+        /* MÚSICAS */
+
+        .grade-musicas {
+            width: min(1050px, 100%);
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .musica-card {
+            position: relative;
+            overflow: hidden;
+
+            min-height: 210px;
+            padding: 30px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            border-radius: 18px;
+
+            background:
+                radial-gradient(
+                    circle at 90% 10%,
+                    rgba(255, 255, 255, 0.12),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.07),
+                    rgba(255, 255, 255, 0.015)
+                );
+
+            box-shadow:
+                0 0 12px rgba(255, 255, 255, 0.08),
+                inset 0 0 15px rgba(255, 255, 255, 0.02);
+
+            transition: 0.35s ease;
+        }
+
+        .musica-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -80%;
+
+            width: 60%;
+            height: 200%;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.13),
+                transparent
+            );
+
+            transform: rotate(25deg);
+            transition: left 0.65s ease;
+        }
+
+        .musica-card:hover::before {
+            left: 140%;
+        }
+
+        .musica-card:hover {
+            transform: translateY(-7px);
+
+            border-color: rgba(255, 255, 255, 0.82);
+
+            box-shadow:
+                0 0 18px rgba(255, 255, 255, 0.18),
+                0 0 35px rgba(255, 255, 255, 0.07);
+        }
+
+        .numero-musica {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.09);
+        }
+
+        .musica-card h3 {
+            position: relative;
+            z-index: 2;
+
+            font-family: "Bebas Neue", sans-serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            letter-spacing: 2px;
+        }
+
+        .musica-card p {
+            position: relative;
+            z-index: 2;
+
+            margin: 5px 0 20px;
+            color: #a7a7a7;
+        }
+
+        .botao-ouvir {
+            position: relative;
+            z-index: 2;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 10px 18px;
+
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 999px;
+
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+
+            font-size: 0.85rem;
+            font-weight: 600;
+
+            transition: 0.3s ease;
+        }
+
+        .botao-ouvir:hover {
+            color: black;
+            background: white;
+
+            box-shadow:
+                0 0 12px rgba(255, 255, 255, 0.7),
+                0 0 24px rgba(255, 255, 255, 0.3);
+        }
+
+        /* CONTATO */
+
+        .contato {
+            text-align: center;
+        }
+
+        .contato .titulo-secao {
+            max-width: 950px;
+            font-size: clamp(2.5rem, 7vw, 5rem);
+        }
+
+        .contato-card {
+            margin-top: 25px;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            padding: 30px 7%;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+            color: #777;
+            background: rgba(0, 0, 0, 0.75);
+
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* ANIMAÇÃO AO ROLAR */
+
+        .revelar {
+            opacity: 0;
+            transform: translateY(45px);
+
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+        }
+
+        .revelar.ativo {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ANIMAÇÕES */
+
+        @keyframes girar {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes flutuar {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-13px);
+            }
+        }
+
+        @keyframes pulsar {
+            0%,
+            100% {
+                opacity: 0.25;
+                transform: scale(0.98);
+            }
+
+            50% {
+                opacity: 0.7;
+                transform: scale(1.04);
+            }
+        }
+
+        @keyframes brilhoTexto {
+            from {
+                background-position: 200%;
+            }
+
+            to {
+                background-position: -200%;
+            }
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 768px) {
+            .cabecalho {
+                padding: 14px 5%;
+            }
+
+            .botao-menu {
+                display: block;
+            }
+
+            .menu {
+                position: absolute;
+                top: calc(100% + 1px);
+                left: 0;
+
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+
+                background: rgba(0, 0, 0, 0.96);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+                transition:
+                    max-height 0.4s ease,
+                    padding 0.4s ease;
+            }
+
+            .menu.ativo {
+                max-height: 300px;
+                padding: 18px;
+            }
+
+            .menu li,
+            .menu a {
+                width: 100%;
+                text-align: center;
+            }
+
+            section {
+                min-height: auto;
+                padding: 120px 5% 75px;
+            }
+
+            .inicio {
+                min-height: 100vh;
+            }
+
+            .apresentacao {
+                padding: 24px 20px;
+            }
+
+            .grade-musicas {
+                grid-template-columns: 1fr;
+            }
+
+            .redes {
+                width: 100%;
+            }
+
+            .rede-card {
+                width: min(310px, 100%);
+            }
+        }
+
+        @media (max-width: 450px) {
+            .logo {
+                font-size: 1.65rem;
+            }
+
+            .foto-container {
+                width: 240px;
+            }
+
+            .apresentacao p {
+                font-size: 0.9rem;
+            }
+
+            .musica-card {
+                min-height: 190px;
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <a href="#inicio" class="logo">
+            GuelTrash
+            <span class="estrela">✦</span>
+        </a>
+
+        <button
+            class="botao-menu"
+            id="botaoMenu"
+            aria-label="Abrir menu"
+        >
+            ☰
+        </button>
+
+        <nav>
+            <ul class="menu" id="menu">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#musicas">Músicas</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- INÍCIO -->
+        <section class="inicio" id="inicio">
+
+            <div class="foto-container revelar">
+                <!--
+                    Coloque a foto do artista na mesma pasta do index.html
+                    e renomeie a imagem para: gueltrash.jpg
+                -->
+                <img
+                    src="Foto.jpeg.jpeg"
+                    alt="Foto do artista GuelTrash"
+                    class="foto-artista"
+                >
+            </div>
+
+            <div class="apresentacao revelar">
+
+                <h1>GuelTrash</h1>
+
+                <p>
+                    GuelTrash, músico, artista e poeta. Resido no estado de
+                    São Paulo e atualmente minha principal ocupação é a música
+                    geek. Caso tenha interesse em conhecer minha história e
+                    trajetória, acompanhe as próximas páginas. Não vai demorar
+                    tanto.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- MÚSICAS -->
+        <section id="musicas">
+
+            <h2 class="titulo-secao revelar">
+                Músicas
+            </h2>
+
+            <p class="subtitulo revelar">
+                Acompanhe os lançamentos e conheça o trabalho de GuelTrash
+                nas principais plataformas.
+            </p>
+
+            <div class="redes revelar">
+
+                <!-- SPOTIFY -->
+                <a
+                    href="https://open.spotify.com/artist/5UAFiBMuZx65nNxzVCALOk?si=LkPSNeVBTYaB2i1i2mRMcQ&utm_source=whatsapp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rede-card"
+                >
+
+                    <div class="icone-giratorio">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.5 17.31a.75.75 0 0 1-1.03.25c-2.83-1.73-6.4-2.12-10.6-1.16a.75.75 0 1 1-.33-1.46c4.6-1.05 8.55-.6 11.71 1.33.36.22.47.68.25 1.04zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.24-1.99-8.18-2.57-12.01-1.41a.94.94 0 1 1-.55-1.79c4.38-1.33 9.82-.68 13.54 1.61.44.27.58.84.31 1.28zm.13-3.4C15.21 8.33 8.79 8.12 5.08 9.24a1.12 1.12 0 1 1-.65-2.14c4.26-1.29 11.35-1.04 15.82 1.61a1.12 1.12 0 0 1-1.15 1.93z"/>
+                        </svg>
+
+                    </div>
+
+                    <h3>Spotify</h3>
+                    <span>GuelTrash</span>
+
+                </a>
+
+                <!-- YOUTUBE -->
+                <a
+                    href="https://youtube.com/@gueltrash?si=QmNABjtorF9gyzJm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rede-card"
+                >
+
+                    <div class="icone-giratorio">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                        >
+                            <path d="M23.5 6.19a3.02 3.02 0 0 0-2.13-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.37.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.13 2.14c1.87.5 9.37.5 9.37.5s7.5 0 9.37-.5a3.02 3.02 0 0 0 2.13-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.6 15.6V8.4l6.23 3.6L9.6 15.6z"/>
+                        </svg>
+
+                    </div>
+
+                    <h3>YouTube</h3>
+                    <span>GuelTrash</span>
+
+                </a>
+
+            </div>
+
+            <div class="grade-musicas">
+
+                <!-- MÚSICA 1 -->
+                <article class="musica-card revelar">
+
+                    <span class="numero-musica">01</span>
+
+                    <h3>COMEDY HUB!</h3>
+
+                    <p>Ouça agora no YouTube.</p>
+
+                    <a
+                        href="https://youtu.be/PXMEbJBIkNc?si=_hfo14YBZwUahk7u"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="botao-ouvir"
+                    >
+                        ▶ Reproduzir música
+                    </a>
+
+                </article>
+
+                <!-- MÚSICA 2 -->
+                <article class="musica-card revelar">
+
+                    <span class="numero-musica">02</span>
+
+                    <h3>FEMBOY!</h3>
+
+                    <p>Ouça agora no YouTube.</p>
+
+                    <a
+                        href="https://youtu.be/vTXBDb470uM?si=WC2SY7U6q5XQOKQT"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="botao-ouvir"
+                    >
+                        ▶ Reproduzir música
+                    </a>
+
+                </article>
+
+                <!-- MÚSICA 3 -->
+                <article class="musica-card revelar">
+
+                    <span class="numero-musica">03</span>
+
+                    <h3>Fardo Cruel</h3>
+
+                    <p>Ouça agora no YouTube.</p>
+
+                    <a
+                        href="https://youtu.be/DnCD67MRu6o?si=4_Gk6Hu7y0cmJFR3"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="botao-ouvir"
+                    >
+                        ▶ Reproduzir música
+                    </a>
+
+                </article>
+
+                <!-- MÚSICA 4 -->
+                <article class="musica-card revelar">
+
+                    <span class="numero-musica">04</span>
+
+                    <h3>Se Essa Dama Fosse Minha</h3>
+
+                    <p>Ouça agora no YouTube.</p>
+
+                    <a
+                        href="https://youtu.be/NAD7MUT8xr4?si=SZiKWdjNcZg4gc6B"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="botao-ouvir"
+                    >
+                        ▶ Reproduzir música
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CONTATO -->
+        <section class="contato" id="contato">
+
+            <h2 class="titulo-secao revelar">
+                Se gostou do meu trabalho e deseja fazer um cover ou uma
+                encomenda, entre em contato
+            </h2>
+
+            <p class="subtitulo revelar">
+                Acesse o Instagram para conversar diretamente com GuelTrash.
+            </p>
+
+            <a
+                href="https://www.instagram.com/gueltrash_mp3?igsh=MmthdzB0Y2JqdDc1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rede-card contato-card revelar"
+            >
+
+                <div class="icone-giratorio">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+                        <path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+                    </svg>
+
+                </div>
+
+                <h3>Instagram</h3>
+                <span>@gueltrash_mp3</span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © <span id="ano"></span> GuelTrash. Todos os direitos reservados.
+    </footer>
+
+    <script>
+        const botaoMenu = document.getElementById("botaoMenu");
+        const menu = document.getElementById("menu");
+        const linksMenu = document.querySelectorAll(".menu a");
+
+        botaoMenu.addEventListener("click", () => {
+            menu.classList.toggle("ativo");
+
+            botaoMenu.textContent = menu.classList.contains("ativo")
+                ? "✕"
+                : "☰";
+        });
+
+        linksMenu.forEach((link) => {
+            link.addEventListener("click", () => {
+                menu.classList.remove("ativo");
+                botaoMenu.textContent = "☰";
+            });
+        });
+
+        // Animação dos elementos ao rolar a página
+        const elementos = document.querySelectorAll(".revelar");
+
+        const observador = new IntersectionObserver(
+            (entradas) => {
+                entradas.forEach((entrada) => {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add("ativo");
+                    }
+                });
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+        elementos.forEach((elemento) => {
+            observador.observe(elemento);
+        });
+
+        // Efeito ao clicar nos cards e ícones
+        const itensClicaveis = document.querySelectorAll(
+            ".rede-card, .botao-ouvir"
+        );
+
+        itensClicaveis.forEach((item) => {
+            item.addEventListener("mousedown", () => {
+                item.style.transform = "scale(0.95)";
+            });
+
+            item.addEventListener("mouseup", () => {
+                item.style.transform = "";
+            });
+
+            item.addEventListener("mouseleave", () => {
+                item.style.transform = "";
+            });
+
+            item.addEventListener("touchstart", () => {
+                item.style.transform = "scale(0.95)";
+            });
+
+            item.addEventListener("touchend", () => {
+                item.style.transform = "";
+            });
+        });
+
+        document.getElementById("ano").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
+
